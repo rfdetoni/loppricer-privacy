@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade — LopPricer</title>
+  <style>
+    :root {
+      --teal: #008d80;
+      --teal-dark: #06534b;
+      --bg: #f6faf8;
+      --surface: #ffffff;
+      --border: #d5e2de;
+      --text: #162923;
+      --muted: #4b625b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 56px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; color: var(--text); background: var(--bg);
+    }
+    main {
+      max-width: 820px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px; box-shadow: 0 8px 24px rgba(6, 83, 75, 0.06);
+    }
+    .kicker {
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--teal-dark); background: #e6f6f1; padding: 3px 10px;
+      border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.2; color: #0e2420; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 22px; }
+    h2 {
+      margin: 26px 0 10px; font-size: 1.15rem; color: var(--teal-dark);
+      border-bottom: 1px solid #e7eff0; padding-bottom: 6px;
+    }
+    p, li { font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td {
+      text-align: left; padding: 10px 12px; border: 1px solid var(--border); vertical-align: top;
+    }
+    th { background: #eff7f4; color: var(--teal-dark); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em; background: #eef4f2; padding: 2px 6px; border-radius: 4px;
+    }
+    a { color: #0a5f75; font-weight: 600; }
+    @media (max-width: 600px) {
+      main { padding: 20px 16px; }
+      table, th, td { font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="kicker">LopPricer · Manifest V3</span>
+    <h1>Política de Privacidade — LopPricer</h1>
+    <p class="meta"><strong>Última atualização:</strong> 01 de dezembro de 2026 · <strong>Versão:</strong> LopPricer v0.2.2+</p>
+
+    <p>
+      A extensão <strong>LopPricer</strong> foi desenvolvida para auxiliar usuários do <strong>LopFlow</strong> a pesquisar e comparar preços públicos em marketplaces brasileiros diretamente no navegador, sem coleta oculta de dados, rastreamento ou envio de informações a servidores externos controlados pelos desenvolvedores.
+    </p>
+
+    <h2>1. Dados tratados pela extensão</h2>
+    <p>Mediante ação explícita do usuário (busca iniciada no painel da extensão ou na tela <strong>Produtos</strong> do LopFlow), a extensão processa apenas:</p>
+    <ul>
+      <li><strong>Termo de busca:</strong> texto informado pelo próprio usuário para consultar preços nos marketplaces selecionados.</li>
+      <li><strong>Dados públicos visíveis de anúncios:</strong> título do produto, preço atual, preço anterior (quando exibido), URL do anúncio, URL da imagem em miniatura, nome da loja e detalhes resumidos de envio/garantia lidos nas abas abertas durante a consulta.</li>
+      <li><strong>Preferências locais da extensão:</strong> marketplaces selecionados, exibição de resultados parciais, opção de manter abas em caso de login e a origem configurada da instância do LopFlow.</li>
+    </ul>
+    <p>A extensão <strong>não coleta</strong> histórico geral de navegação, senhas, dados de cartão de crédito, conversas, e-mails pessoais nem informações de outras abas abertas fora da pesquisa iniciada pelo usuário.</p>
+
+    <h2>2. Armazenamento e retenção</h2>
+    <ul>
+      <li><strong>Preferências (<code>chrome.storage.local</code>):</strong> salvas apenas localmente no navegador do usuário.</li>
+      <li><strong>Resultados temporários (<code>chrome.storage.session</code>):</strong> mantidos apenas na memória da sessão ativa e removidos ao clicar em <strong>Limpar</strong> ou ao fechar o navegador.</li>
+      <li><strong>Sem servidor próprio:</strong> a extensão não mantém backend remoto para armazenar consultas ou perfis de usuários.</li>
+    </ul>
+
+    <h2>3. Autenticação e integração com o LopFlow</h2>
+    <ul>
+      <li><strong>Ponte integrada (<code>bridge.js</code>):</strong> opera apenas em origens autorizadas do LopFlow (<code>http://localhost:4200</code> e <code>http://127.0.0.1:4200</code>), sem ler cookies ou tokens (<code>lopflow_token</code>), apenas devolvendo à aba do LopFlow os anúncios públicos encontrados.</li>
+      <li><strong>Painel avulso:</strong> a validação de sessão e o cadastro do item escolhido ocorrem diretamente dentro da aba do LopFlow aberta pelo usuário, exclusivamente mediante clique explícito.</li>
+      <li><strong>Sessão nos marketplaces:</strong> utiliza a sessão normal do navegador e não armazena credenciais. Caso algum site exija login ou verificação humana (<code>CAPTCHA</code> / verificação de conta), a extensão interrompe a coleta automática e orienta o usuário a abrir a página manualmente.</li>
+    </ul>
+
+    <h2>4. Permissões solicitadas</h2>
+    <table>
+      <thead>
+        <tr><th>Permissão / Escopo</th><th>Finalidade exclusiva</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>tabs</code></td><td>Abrir as abas de busca dos marketplaces selecionados em segundo plano, acompanhar carregamento e fechá-las ao término.</td></tr>
+        <tr><td><code>scripting</code></td><td>Ler na página aberta os dados públicos de anúncios ou executar o salvamento na aba LopFlow quando solicitado pelo usuário.</td></tr>
+        <tr><td><code>storage</code></td><td>Guardar localmente as preferências (<code>local</code>) e o estado temporário da busca atual (<code>session</code>).</td></tr>
+        <tr><td><code>sidePanel</code></td><td>Exibir o painel do LopPricer fixado na barra lateral do navegador.</td></tr>
+        <tr><td><code>host_permissions</code></td><td>Acesso restrito a <code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code> e <code>localhost:4200</code> / <code>127.0.0.1:4200</code> (sem <code>&lt;all_urls&gt;</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Compartilhamento e terceiros</h2>
+    <p>
+      <strong>Não vendemos, alugamos ou compartilhamos dados</strong> com terceiros. A extensão não possui telemetria, anúncios nem SDKs de rastreamento. As consultas ocorrem diretamente do navegador do usuário aos marketplaces selecionados.
+    </p>
+
+    <h2>6. Controle e exclusão de dados (LGPD)</h2>
+    <p>
+      Em conformidade com a LGPD (Lei nº 13.709/2018), você pode apagar resultados da sessão pelo botão <strong>Limpar</strong>, desmarcar marketplaces na checklist ou desinstalar a extensão em <code>chrome://extensions</code> / <code>edge://extensions</code> para remover todos os dados locais.
+    </p>
+
+    <h2>7. Contato</h2>
+    <p>
+      Dúvidas ou solicitações relacionadas à privacidade podem ser enviadas via
+      <a href="https://github.com/rfdetoni/loppricer-privacy/issues" target="_blank" rel="noopener noreferrer">GitHub Issues (rfdetoni/loppricer-privacy)</a>.
+    </p>
+
+    <h2>English Summary (Store Review Reference)</h2>
+    <p>
+      <strong>LopPricer</strong> is a Manifest V3 browser extension for price comparison across Brazilian marketplaces (<code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code>) with optional integration into the user's LopFlow instance (<code>localhost:4200</code> / <code>127.0.0.1:4200</code>).
+    </p>
+    <ul>
+      <li><strong>No remote tracking, analytics, or ads:</strong> runs locally in the browser and never sends search history or browsing data to extension-developer servers.</li>
+      <li><strong>Local storage only:</strong> preferences stay in <code>chrome.storage.local</code>; temporary search state stays in <code>chrome.storage.session</code>.</li>
+      <li><strong>Scoped permissions:</strong> only the five marketplace domains and LopFlow local origins (no <code>&lt;all_urls&gt;</code>).</li>
+      <li><strong>Contact:</strong> <a href="https://github.com/rfdetoni/loppricer-privacy/issues" target="_blank" rel="noopener noreferrer">https://github.com/rfdetoni/loppricer-privacy/issues</a></li>
+    </ul>
+  </main>
+</body>
+</html>
