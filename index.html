@@ -84,7 +84,7 @@
 
     <h2>3. Autenticação e integração com o LopFlow</h2>
     <ul>
-      <li><strong>Ponte integrada (<code>bridge.js</code>):</strong> opera apenas em origens autorizadas do LopFlow (<code>http://localhost:4200</code> e <code>http://127.0.0.1:4200</code>), sem ler cookies ou tokens (<code>lopflow_token</code>), apenas devolvendo à aba do LopFlow os anúncios públicos encontrados.</li>
+      <li><strong>Ponte integrada (<code>bridge.js</code>):</strong> opera apenas em origens autorizadas do LopFlow (<code>http://localhost:4200</code>, <code>http://127.0.0.1:4200</code>, <code>http://lop.local</code> / <code>https://lop.local</code> (porta padrão ou 4200), <code>https://lopflow.com</code> e <code>https://lopflow.com.br</code> (com ou sem www)), sem ler cookies ou tokens (<code>lopflow_token</code>), apenas devolvendo à aba do LopFlow os anúncios públicos encontrados.</li>
       <li><strong>Painel avulso:</strong> a validação de sessão e o cadastro do item escolhido ocorrem diretamente dentro da aba do LopFlow aberta pelo usuário, exclusivamente mediante clique explícito.</li>
       <li><strong>Sessão nos marketplaces:</strong> utiliza a sessão normal do navegador e não armazena credenciais. Caso algum site exija login ou verificação humana (<code>CAPTCHA</code> / verificação de conta), a extensão interrompe a coleta automática e orienta o usuário a abrir a página manualmente.</li>
     </ul>
@@ -99,7 +99,7 @@
         <tr><td><code>scripting</code></td><td>Ler na página aberta os dados públicos de anúncios ou executar o salvamento na aba LopFlow quando solicitado pelo usuário.</td></tr>
         <tr><td><code>storage</code></td><td>Guardar localmente as preferências (<code>local</code>) e o estado temporário da busca atual (<code>session</code>).</td></tr>
         <tr><td><code>sidePanel</code></td><td>Exibir o painel do LopPricer fixado na barra lateral do navegador.</td></tr>
-        <tr><td><code>host_permissions</code></td><td>Acesso restrito a <code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code> e <code>localhost:4200</code> / <code>127.0.0.1:4200</code> (sem <code>&lt;all_urls&gt;</code>).</td></tr>
+        <tr><td><code>host_permissions</code></td><td>Acesso restrito a <code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code> e <code>localhost:4200</code> / <code>127.0.0.1:4200</code>, <code>lop.local</code>, <code>lopflow.com</code> / <code>lopflow.com.br</code> (HTTPS nos domínios públicos, inclusive www) (sem <code>&lt;all_urls&gt;</code>).</td></tr>
       </tbody>
     </table>
 
@@ -121,7 +121,7 @@
 
     <h2>English Summary (Store Review Reference)</h2>
     <p>
-      <strong>LopPricer</strong> is a Manifest V3 browser extension for price comparison across Brazilian marketplaces (<code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code>) with optional integration into the user's LopFlow instance (<code>localhost:4200</code> / <code>127.0.0.1:4200</code>).
+      <strong>LopPricer</strong> is a Manifest V3 browser extension for price comparison across Brazilian marketplaces (<code>mercadolivre.com.br</code>, <code>shopee.com.br</code>, <code>amazon.com.br</code>, <code>magazineluiza.com.br</code>, <code>kabum.com.br</code>) with optional integration into the user's LopFlow instance (<code>localhost:4200</code> / <code>127.0.0.1:4200</code>, <code>lop.local</code>, <code>lopflow.com</code> / <code>lopflow.com.br</code> (HTTPS nos domínios públicos, inclusive www)).
     </p>
     <ul>
       <li><strong>No remote tracking, analytics, or ads:</strong> runs locally in the browser and never sends search history or browsing data to extension-developer servers.</li>
@@ -132,3 +132,4 @@
   </main>
 </body>
 </html>
+
