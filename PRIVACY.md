@@ -29,7 +29,7 @@ A extensão **não coleta** histórico geral de navegação, senhas, dados de ca
 
 ## 3. Autenticação e integração com o LopFlow
 
-- **Ponte integrada (`bridge.js`)**: atua apenas nas origens autorizadas do LopFlow (`http://localhost:4200` e `http://127.0.0.1:4200`). Ela não lê cookies nem o token de autenticação (`lopflow_token`) do LopFlow; apenas devolve à aba do LopFlow os anúncios públicos encontrados na pesquisa.
+- **Ponte integrada (`bridge.js`)**: atua apenas nas origens autorizadas do LopFlow (`http://localhost:4200`, `http://127.0.0.1:4200`, `http://lop.local` / `https://lop.local` (porta padrão ou 4200), `https://lopflow.com` e `https://lopflow.com.br` (com ou sem www)). Ela não lê cookies nem o token de autenticação (`lopflow_token`) do LopFlow; apenas devolve à aba do LopFlow os anúncios públicos encontrados na pesquisa.
 - **Painel / Popup avulso**: quando o usuário solicita salvar um produto no LopFlow, a verificação de sessão e o envio do item ocorrem diretamente dentro da aba do LopFlow já aberta pelo usuário, somente para o endereço do LopFlow configurado por ele.
 - **Sessão nos marketplaces**: a extensão utiliza a sessão normal do navegador nos sites consultados e não armazena credenciais desses sites. Caso algum marketplace solicite login ou verificação humana (`CAPTCHA` / verificação de conta), a extensão interrompe a leitura automática e sinaliza ao usuário para concluir manualmente, caso deseje.
 
@@ -43,7 +43,7 @@ A extensão **não coleta** histórico geral de navegação, senhas, dados de ca
 | `scripting` | Ler na página de resultado aberta os dados públicos de anúncios (título, preço, link, imagem) ou executar o envio no contexto da aba LopFlow quando clicado pelo usuário. |
 | `storage` | Guardar localmente as preferências do usuário (`local`) e o estado temporário da busca atual (`session`). |
 | `sidePanel` | Permitir abrir o painel do LopPricer fixado na barra lateral do navegador. |
-| `host_permissions` | Acesso estrito apenas a `mercadolivre.com.br`, `shopee.com.br`, `amazon.com.br`, `magazineluiza.com.br`, `kabum.com.br` e `localhost:4200` / `127.0.0.1:4200`. A extensão não solicita permissão `<all_urls>`. |
+| `host_permissions` | Acesso estrito apenas a `mercadolivre.com.br`, `shopee.com.br`, `amazon.com.br`, `magazineluiza.com.br`, `kabum.com.br` e `localhost:4200` / `127.0.0.1:4200`, `lop.local`, `lopflow.com` / `lopflow.com.br` (inclusive www, HTTPS nos domínios públicos). A extensão não solicita permissão `<all_urls>`. |
 
 ---
 
@@ -74,10 +74,11 @@ Dúvidas, solicitações ou relatos relacionados à privacidade desta extensão 
 
 ## English Summary (Store Review Reference)
 
-**LopPricer** is a Manifest V3 browser extension for price comparison across Brazilian marketplaces (`mercadolivre.com.br`, `shopee.com.br`, `amazon.com.br`, `magazineluiza.com.br`, `kabum.com.br`) with optional integration into the user's LopFlow instance (`localhost:4200` / `127.0.0.1:4200`).
+**LopPricer** is a Manifest V3 browser extension for price comparison across Brazilian marketplaces (`mercadolivre.com.br`, `shopee.com.br`, `amazon.com.br`, `magazineluiza.com.br`, `kabum.com.br`) with optional integration into the user's LopFlow instance (`localhost:4200` / `127.0.0.1:4200`, `lop.local`, `lopflow.com` / `lopflow.com.br` (including www, HTTPS for public domains)).
 
 - **No remote collection, analytics, or ads**: LopPricer operates strictly locally in the user's browser and does not transmit search queries or browsing history to any extension-developer server.
 - **Local storage only**: user marketplace preferences are saved locally in `chrome.storage.local`, and temporary search results are held only in `chrome.storage.session`.
 - **Scoped permissions**: uses `tabs`, `scripting`, `storage`, `sidePanel`, and host permissions strictly limited to the five supported marketplaces and LopFlow local origins (no `<all_urls>`).
 - **Explicit user action**: products are sent to LopFlow only when the user explicitly clicks to save an item.
 - **Contact**: <https://github.com/rfdetoni/loppricer-privacy/issues>
+
